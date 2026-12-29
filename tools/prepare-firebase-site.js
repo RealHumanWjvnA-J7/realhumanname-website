@@ -53,3 +53,14 @@ const fpcRoot = path.join(siteRoot, 'projects', 'fpc-web');
 fs.rmSync(fpcRoot, { recursive: true, force: true });
 fs.cpSync(path.join(sketchbookRoot, 'external', 'fpc-web'), fpcRoot, { recursive: true });
 console.log('Prepared Firebase site at ' + path.relative(root, fpcRoot));
+
+// Unofficial community mod page for Project C.A.R.L. at /projects/carl-community-mod/.
+const carlSource = path.join(sketchbookRoot, 'external', 'carl-community-mod');
+const carlRoot = path.join(siteRoot, 'projects', 'carl-community-mod');
+if (fs.existsSync(path.join(carlSource, 'index.html'))) {
+  fs.rmSync(carlRoot, { recursive: true, force: true });
+  fs.cpSync(carlSource, carlRoot, { recursive: true });
+  console.log('Prepared Firebase site at ' + path.relative(root, carlRoot));
+} else {
+  console.warn('Mod page missing at ' + carlSource + ' — skipping carl-community-mod.');
+}
