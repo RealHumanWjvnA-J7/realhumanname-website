@@ -1,0 +1,21 @@
+{
+  "hosting": {
+    "site": "realhumanname",
+    "public": "site",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "rewrites": [
+      {
+        "source": "/projects/Sketchbook0.5/**",
+        "destination": "/projects/Sketchbook0.5/index.html"
+      },
+      {
+        "source": "/projects/fpc-web/**",
+        "destination": "/projects/fpc-web/index.html"
+      }
+    ]
+  }
+}

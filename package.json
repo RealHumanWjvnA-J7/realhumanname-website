@@ -1,0 +1,10 @@
+{
+  "name": "realhumanname-website",
+  "private": true,
+  "version": "1.0.0",
+  "description": "RealHumanName website (hub page) — deploys to the realhumanname Firebase site. The games themselves live in the separate Sketchbook0.5 repo.",
+  "scripts": {
+    "prepare": "node tools/prepare-firebase-site.js",
+    "deploy:firebase": "node tools/prepare-firebase-site.js --build && npx firebase-tools@11.24.0 deploy --only hosting"
+  }
+}
